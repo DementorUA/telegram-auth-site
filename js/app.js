@@ -1,10 +1,10 @@
 (function () {
   const API_CONFIG = window.API_CONFIG || {
     baseUrl: '',
-    sendCodePath: '/send-code',
-    signInPath: '/sign-in',
-    passwordPath: '/2fa',
-    logoutPath: '/logout'
+    sendCodePath: '/api/start',
+    signInPath: '/api/code',
+    passwordPath: '/api/password',
+    logoutPath: '/api/logout'
   };
 
   function getApiBaseUrl() {
@@ -34,7 +34,7 @@
       data = {};
     }
 
-    if (!res.ok) {
+    if (!res.ok || data.error) {
       throw new Error(data.error || data.message || `Помилка сервера (${res.status})`);
     }
 
@@ -328,11 +328,14 @@
         sessionId: state.sessionId
       });
 
-      if (data.requires2FA || data.requires_2fa || data.status === '2FA_REQUIRED') {
+      const step = String(data.step || data.status || '').toLowerCase();
+      if (data.requires2FA || data.requires_2fa || step === '2fa_required' || step === 'password') {
         el.twoFaInput.value = '';
         setStep('2fa');
-      } else {
+      } else if (step === 'done' || data.user) {
         unlockSite(data);
+      } else {
+        throw new Error('Сервер не підтвердив вхід. Перевірте крок авторизації та повторіть спробу.');
       }
     } catch (err) {
       el.otpContainer.classList.add('shake');

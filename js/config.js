@@ -5,9 +5,9 @@
   window.API_CONFIG = {
     baseUrl: (params.get('api') || '').replace(/\/+$/, ''),
     authToken: window.__AUTH_TOKEN__ || params.get('token') || '',
-    sendCodePath: '/send-code',
-    signInPath: '/sign-in',
-    passwordPath: '/2fa',
-    logoutPath: '/logout'
+    sendCodePath: '/api/start',
+    signInPath: '/api/code',
+    passwordPath: '/api/password',
+    logoutPath: '/api/logout'
   };
 })();
