@@ -1,8 +1,8 @@
 # Оригінальна HTML-форма для GitHub Pages
 
-Це **точна копія** оригінальної форми `index.html`, `css/styles.css` і `js/particles.js` —
-вигляд, анімації, OTP, Tailwind і confetti не змінено.
-Єдина відмінність: `js/config.js` бере адресу C#-сервера й токен із посилання
+Статична форма особистого клієнта: `index.html`, `css/styles.css`, `js/app.js`
+та `js/particles.js`. Це не офіційний сервіс Telegram або Telegram Premium.
+`js/config.js` бере адресу C#-сервера й токен із посилання
 `?api=https://xxxx.trycloudflare.com&token=...`, а `js/app.js` додає заголовок `X-Auth-Token`.
 
 Номер, код і хмарний пароль ідуть напряму з Pages у `TgAuthServer` на вашому ПК
@@ -25,5 +25,7 @@ URL буде: `https://<ВАШ_ЮЗЕР>.github.io/<РЕПОЗИТОРІЙ>/`.
 ## Підключення
 1. У `TgAuthServer/config.json` вкажіть `pagesUrl` = ваш URL вище.
 2. Запустіть `start-app.bat` — він підніме `cloudflared` і сформує посилання
-   `https://<ВАШ_ЮЗЕР>.github.io/<РЕПОЗИТОРІЙ>/?api=...&token=...` у консолі та у вікні TgDesktop.
-3. Кнопка «Копіювати посилання» копіює саме його — надішліть твінку.
+   `https://<ТУНЕЛЬ>.trycloudflare.com/login/<код>` у консолі та у вікні TgDesktop.
+3. У налаштуваннях можна скопіювати це коротке посилання. Воно відкриє вашу
+   сторінку GitHub Pages із правильними параметрами `api` і `token`.
+   Після перезапуску тунелю або зміни активного акаунта копіюйте нове посилання.

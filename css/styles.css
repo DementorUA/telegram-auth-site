@@ -277,6 +277,119 @@ html, body {
   to { transform: rotate(360deg); }
 }
 
+.glass-card.country-picker-open {
+  overflow: visible;
+}
+
+.phone-field {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.phone-field:focus-within {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+}
+
+.phone-prefix {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-family: monospace;
+}
+
+.phone-prefix-arrow { color: #94a3b8; }
+
+.country-code-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 16px 0 0 16px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.country-code-toggle:hover,
+.country-code-toggle[aria-expanded="true"] {
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.country-code-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 50;
+  width: min(290px, calc(100vw - 80px));
+  max-height: 230px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 16px;
+  background: #111d30;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  scrollbar-width: thin;
+  scrollbar-color: #334d68 #111d30;
+}
+
+.country-code-option {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #cbd5e1;
+  font: 13px Inter, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.country-code-option[aria-pressed="true"] {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+}
+
+.country-code-option:hover,
+.country-code-option:focus-visible {
+  background: rgba(56, 189, 248, 0.24);
+  color: #fff;
+}
+
+.country-code-option:focus-visible,
+.country-code-toggle:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: -2px;
+}
+
+.phone-number {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 0 16px 16px 0;
+  background: transparent;
+  color: #fff;
+  font: 16px monospace;
+  outline: none;
+}
+
+.phone-number::placeholder {
+  color: #64748b;
+}
+
 .content-card {
   background: rgba(15, 23, 42, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.1);

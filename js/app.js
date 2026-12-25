@@ -69,6 +69,7 @@
     backToPhoneBtn: document.getElementById('backToPhoneBtn'),
     backToCodeBtn: document.getElementById('backToCodeBtn'),
     phoneForm: document.getElementById('phoneForm'),
+    countryCode: document.getElementById('countryCode'),
     phoneInput: document.getElementById('phoneInput'),
     phoneError: document.getElementById('phoneError'),
     sendCodeBtn: document.getElementById('sendCodeBtn'),
@@ -233,6 +234,71 @@
   }
 
   // ---- Event Listeners ----
+  const countryToggle = document.getElementById('countryCodeToggle');
+  const countryMenu = document.getElementById('countryCodeMenu');
+  function closeCountryMenu() {
+    countryMenu.hidden = true;
+    document.getElementById('glassCard').classList.remove('country-picker-open');
+    countryToggle.setAttribute('aria-expanded', 'false');
+  }
+  function syncCountrySelection() {
+    Array.from(countryMenu.children).forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.code === el.countryCode.value));
+    });
+    const selected = el.countryCode.selectedOptions[0];
+    countryToggle.setAttribute('aria-label', 'Вибрати код країни: ' + selected.textContent);
+  }
+  Array.from(el.countryCode.options).forEach((option) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'country-code-option';
+    button.dataset.code = option.value;
+    button.textContent = option.textContent;
+    button.addEventListener('click', () => {
+      el.countryCode.value = option.value;
+      el.countryCode.dispatchEvent(new Event('change'));
+      closeCountryMenu();
+    });
+    countryMenu.appendChild(button);
+  });
+  syncCountrySelection();
+  countryToggle.addEventListener('click', () => {
+    if (!countryMenu.hidden) { closeCountryMenu(); return; }
+    countryMenu.hidden = false;
+    document.getElementById('glassCard').classList.add('country-picker-open');
+    countryToggle.setAttribute('aria-expanded', 'true');
+    countryMenu.querySelector('[aria-pressed="true"]').focus();
+  });
+  document.addEventListener('click', (event) => {
+    if (!countryToggle.contains(event.target) && !countryMenu.contains(event.target)) closeCountryMenu();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (countryMenu.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeCountryMenu();
+      countryToggle.focus();
+    } else if (countryMenu.contains(document.activeElement) && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+      event.preventDefault();
+      const items = Array.from(countryMenu.children);
+      const index = items.indexOf(document.activeElement);
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1
+        : (index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      items[next].focus();
+    }
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!countryToggle.contains(event.target) && !countryMenu.contains(event.target)) closeCountryMenu();
+  });
+  el.countryCode.addEventListener('change', () => {
+    const prefix = el.countryCode.value;
+    document.getElementById('countryCodeLabel').textContent = prefix || '+';
+    el.phoneInput.placeholder = prefix ? '67 123 45 67' : '+код та номер';
+    syncCountrySelection();
+    hideError(el.phoneError);
+    el.phoneInput.focus();
+  });
+
   el.startAuthBtn.addEventListener('click', () => setStep('phone'));
   el.backToWelcomeBtn.addEventListener('click', () => setStep('welcome'));
   el.backToPhoneBtn.addEventListener('click', () => {
@@ -256,7 +322,8 @@
       return;
     }
 
-    state.phone = raw;
+    state.phone = raw.startsWith('+') ? '+' + raw.replace(/\D/g, '')
+      : el.countryCode.value + raw.replace(/\D/g, '');
     setButtonLoading(el.sendCodeBtn, true, '');
     try {
       await requestCode();

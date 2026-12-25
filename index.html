@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261225.2" />
 </head>
 <body>
   <!-- Animated Background -->
@@ -134,7 +134,8 @@
 
         <h1 class="text-2xl font-extrabold tracking-tight text-white">Вхід через Telegram</h1>
         <p class="mt-2 text-sm leading-relaxed text-slate-300">
-          Натисніть кнопку нижче, щоб розпочати авторизацію через ваш Telegram API та відкрити сайт.
+          Особистий клієнт Telegram, не офіційний сервіс і не Telegram Premium.
+          Номер, код входу та пароль 2FA передаються вашому серверу, який зберігає сесію з доступом до акаунта.
         </p>
 
         <button type="button" id="startAuthBtn" class="tg-btn mt-7 flex w-full items-center justify-center gap-2.5 rounded-2xl px-6 py-4 text-base font-bold text-white">
@@ -159,15 +160,41 @@
         <form id="phoneForm" class="mt-6 space-y-4">
           <div>
             <label for="phoneInput" class="mb-1.5 block text-xs font-medium text-slate-300">Телефон</label>
+            <div class="phone-field">
+            <div class="phone-prefix">
+            <button type="button" id="countryCodeToggle" class="country-code-toggle" aria-expanded="false" aria-controls="countryCodeMenu" aria-label="Вибрати код країни">
+            <span id="countryCodeLabel">+380</span>
+            <span class="phone-prefix-arrow" aria-hidden="true">▾</span>
+            </button>
+            <div id="countryCodeMenu" class="country-code-menu" role="group" aria-label="Країни та телефонні коди" hidden></div>
+            <select id="countryCode" aria-label="Код країни" autocomplete="off" hidden>
+              <option value="">Інша країна — введіть повний номер</option>
+              <option value="+380" selected>Україна (+380)</option>
+              <option value="+48">Польща (+48)</option>
+              <option value="+49">Німеччина (+49)</option>
+              <option value="+420">Чехія (+420)</option>
+              <option value="+421">Словаччина (+421)</option>
+              <option value="+40">Румунія (+40)</option>
+              <option value="+373">Молдова (+373)</option>
+              <option value="+44">Велика Британія (+44)</option>
+              <option value="+1">США / Канада (+1)</option>
+              <option value="+33">Франція (+33)</option>
+              <option value="+39">Італія (+39)</option>
+              <option value="+34">Іспанія (+34)</option>
+              <option value="+90">Туреччина (+90)</option>
+              <option value="+7">Казахстан / Росія (+7)</option>
+            </select>
+            </div>
             <input
               id="phoneInput"
               type="tel"
               inputmode="tel"
               autocomplete="tel"
-              placeholder="+380 67 123 45 67"
-              class="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3.5 font-mono text-base text-white placeholder-slate-500 outline-none transition focus:border-sky-400 focus:bg-sky-500/10 focus:ring-4 focus:ring-sky-500/20"
+              placeholder="67 123 45 67"
+              class="phone-number"
               required
             />
+            </div>
           </div>
 
           <p id="phoneError" class="hidden rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300"></p>
@@ -248,8 +275,8 @@
     </div>
   </div>
 
-  <script src="./js/config.js?v=api-route-fix-2"></script>
+  <script src="./js/config.js?v=20261225.2"></script>
   <script src="./js/particles.js"></script>
-  <script src="./js/app.js?v=api-route-fix-2"></script>
+  <script src="./js/app.js?v=20261225.2"></script>
 </body>
 </html>
