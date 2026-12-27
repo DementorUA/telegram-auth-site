@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Учебный макет формы входа вымышленного сервиса Nocturne.">
+  <title>Nocturne — пространство для своих</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./assets/site-settings.js" defer></script>
+  <script src="./assets/photos.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./gallery.js" defer></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__texture"></div>
+    <div class="backdrop__glow backdrop__glow--one"></div>
+    <div class="backdrop__glow backdrop__glow--two"></div>
+    <div class="floating-photos" id="floatingPhotos"></div>
+    <div class="backdrop__veil"></div>
+    <div class="backdrop__grain"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="header">
+      <a class="brand" href="./" aria-label="Nocturne — на главную">
+        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 23V9l16 14V9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 23h.01" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/></svg></span>
+        <span class="brand__name">nocturne<span class="brand__dot">.</span></span>
+      </a>
+      <div class="header__right"><span class="demo-tag"><span></span> УЧЕБНЫЙ ПРОЕКТ</span><span class="age-badge">18+</span><button type="button" id="leaveGallery" class="header-exit" hidden>Выйти</button></div>
+    </header>
+
+    <main class="main" id="landing">
+      <section class="story" aria-labelledby="storyTitle">
+        <span class="kiss-mark kiss-mark--top" aria-hidden="true"></span>
+        <span class="kiss-mark kiss-mark--bottom" aria-hidden="true"></span>
+        <span class="detail-star detail-star--one" aria-hidden="true">✦</span>
+        <span class="detail-star detail-star--two" aria-hidden="true">✧</span>
+        <div class="eyebrow"><span class="eyebrow__line"></span> PRIVATE MEMBERS CLUB <span class="eyebrow__badge">18+</span></div>
+        <h1 id="storyTitle"><span id="heroLine">После полуночи</span><br><em id="heroAccent">можно больше.</em></h1>
+        <p class="story__description" id="siteDescription">Откройте для себя коллекции, авторов и контент для взрослых в одном закрытом пространстве.</p>
+        <div class="content-tags" aria-label="Разделы учебного сайта"><span>НОВИНКИ</span><span>АВТОРЫ</span><span>ИЗБРАННОЕ</span></div>
+        <div class="story__footer"><div class="story__sparkle" aria-hidden="true"><svg viewBox="0 0 32 24" fill="none"><path d="M2 12c3-1 5-7 10-5 2 1 3 2 4 2s2-1 4-2c5-2 7 4 10 5-5 1-7 7-14 7S7 13 2 12Z" stroke="currentColor" stroke-width="1.4"/><path d="M4 12c5 0 7 2 12 2s7-2 12-2" stroke="currentColor" stroke-width="1.2"/></svg></div><p>Только для совершеннолетних.<br><strong>Всё начинается с вашего выбора.</strong></p></div>
+        <div class="side-index" aria-hidden="true"><span>01</span><i></i><span>03</span></div>
+      </section>
+
+      <section class="login-card" aria-label="Вход в Nocturne">
+        <div class="card-top"><span class="card-top__label"><span class="online-dot"></span> ДОСТУП ДЛЯ ВЗРОСЛЫХ</span><span class="card-top__number">NO. 001 / 18+</span></div>
+        <div id="loginView">
+          <div id="phoneView">
+            <div class="card-heading"><span class="card-kicker">ВАШЕ ЛИЧНОЕ ПРОСТРАНСТВО</span><h2 id="formTitle"><span id="formTitleText">С возвращением</span><span>.</span></h2><p id="formSubtitle">Введите номер телефона, чтобы продолжить.</p></div>
+            <div class="step-indicator" aria-label="Шаг 1 из 2"><span class="step-indicator__active"></span><span></span><small>01 / 02</small></div>
+            <form id="loginForm" novalidate>
+              <div class="field" id="phoneField"><label for="phone">Номер телефона</label><div class="field__input"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.1 3.8 9.7 7 8.2 9c1.5 3 3.8 5.3 6.8 6.8l2-1.5 3.2 2.6c.4.4.5 1 .2 1.5l-1.1 1.7c-.4.6-1.1.9-1.8.8C9.7 19.7 4.3 14.3 3.1 6.5c-.1-.7.2-1.4.8-1.8l1.7-1.1c.5-.3 1.1-.2 1.5.2Z"/></svg><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 00 000 00 00" required aria-describedby="phoneHint phoneError"></div><p class="field-hint" id="phoneHint">Укажите номер с кодом страны, например +380.</p><span class="error" id="phoneError" role="alert"></span></div>
+              <div class="age-confirm"><label class="check check--age"><input type="checkbox" id="age" required aria-describedby="ageError"><span class="check__box" aria-hidden="true"></span><span>Мне есть <strong>18 лет</strong>, и я согласен(на) с условиями использования.</span></label><button type="button" class="inline-link age-terms" data-dialog="terms">Условия использования ↗</button><span class="error" id="ageError" role="alert"></span></div>
+              <button type="submit" id="submitPhone" class="submit"><span id="submitPhoneText">Продолжить</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+              <p class="demo-notice" id="loginModeNotice" role="status">Учебный пример: SMS не отправляется, номер не сохраняется.</p>
+            </form>
+          </div>
+          <div id="codeView" hidden>
+            <div class="card-heading"><span class="card-kicker">ПОЧТИ ГОТОВО</span><h2>Код подтверждения<span>.</span></h2><p>Номер: <strong id="phoneDisplay"></strong> <button type="button" id="changePhone" class="text-link">Изменить</button></p></div>
+            <div class="step-indicator" aria-label="Шаг 2 из 2"><span class="step-indicator__active"></span><span class="step-indicator__active"></span><small>02 / 02</small></div>
+            <form id="codeForm" novalidate><div class="field"><label for="code">Шестизначный код</label><div class="field__input field__input--code"><input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="· · · · · ·" required aria-describedby="codeHint codeError"></div><p class="field-hint" id="codeHint">Для демонстрации введите <strong>123456</strong>. Настоящая SMS не отправляется.</p><span class="error" id="codeError" role="alert"></span></div><button type="submit" class="submit"><span>Подтвердить и войти</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button><p class="demo-notice">Код проверяется только в браузере и никуда не отправляется.</p></form>
+          </div>
+          <div class="card-bottom">Впервые здесь? <button type="button" class="inline-link inline-link--strong" data-dialog="registration">Создать аккаунт <span aria-hidden="true">↗</span></button></div>
+        </div>
+        <div id="successView" class="success" hidden role="status"><span class="success__icon" aria-hidden="true">✓</span><span class="card-kicker">ДЕМОНСТРАЦИОННЫЙ ВХОД</span><h2>Вы внутри<span>.</span></h2><p>Форма проверена. Это учебный макет — настоящий аккаунт не создаётся.</p><button type="button" id="openGallery" class="submit"><span>Открыть галерею</span><span aria-hidden="true">↗</span></button><button type="button" id="resetForm" class="success-back">Вернуться к форме</button></div>
+        <div class="card-accent" aria-hidden="true"></div>
+      </section>
+    </main>
+    <main id="catalog" class="catalog" hidden>
+      <div class="catalog__intro">
+        <div><span class="card-kicker">NOCTURNE / ГАЛЕРЕЯ</span><h1>Ваша коллекция<span>.</span></h1><p>Здесь отображаются изображения из папки сайта. Выбирайте фотографии и собирайте избранное.</p></div>
+        <div class="catalog__stamp" aria-hidden="true"><span>PRIVATE</span><b>18+</b><span>COLLECTION</span></div>
+      </div>
+      <div class="catalog__bar">
+        <div class="catalog__tabs" aria-label="Раздел галереи"><button type="button" id="allPhotos" class="catalog__tab is-active" aria-pressed="true">Все фото <span id="photoCount">0</span></button><button type="button" id="favoritePhotos" class="catalog__tab" aria-pressed="false">Избранное <span id="favoriteCount">0</span></button></div>
+        <span class="catalog__hint">Избранное хранится до выхода или обновления страницы</span>
+      </div>
+      <p id="galleryStatus" class="visually-hidden" aria-live="polite"></p>
+      <div id="photoGrid" class="photo-grid"></div>
+      <div id="galleryEmpty" class="gallery-empty" hidden><span aria-hidden="true">♡</span><h2 id="galleryEmptyTitle"></h2><p id="galleryEmptyText"></p></div>
+      <div class="catalog__end"><span>NOCTURNE / ВАША КОЛЛЕКЦИЯ</span><span aria-hidden="true">✳</span></div>
+    </main>
+    <footer class="footer"><span>© <span id="year"></span> NOCTURNE STUDIO</span><div><button type="button" data-dialog="privacy">Конфиденциальность</button><span class="footer__divider">/</span><button type="button" data-dialog="terms">Условия</button></div><span class="footer__note">СДЕЛАНО ДЛЯ НОЧИ <span>✳</span></span></footer>
+  </div>
+  <dialog id="photoDialog" class="photo-dialog" aria-labelledby="photoDialogTitle">
+    <div class="photo-dialog__bar"><div><span class="card-kicker">NOCTURNE / ФОТО</span><h2 id="photoDialogTitle">Просмотр фотографии</h2></div><button type="button" id="closePhoto" class="dialog__close" aria-label="Закрыть просмотр">×</button></div>
+    <div class="photo-dialog__stage"><button type="button" id="previousPhoto" class="photo-dialog__arrow" aria-label="Предыдущее фото">‹</button><img id="largePhoto" alt=""><button type="button" id="nextPhoto" class="photo-dialog__arrow" aria-label="Следующее фото">›</button></div>
+    <div class="photo-dialog__bottom"><span id="photoPosition"></span><button type="button" id="favoriteCurrent" class="photo-dialog__favorite" aria-pressed="false">♡ В избранное</button></div>
+  </dialog>
+  <dialog id="infoDialog" aria-labelledby="dialogTitle"><div class="dialog__top"><span class="card-kicker">NOCTURNE / ИНФОРМАЦИЯ</span><button type="button" id="closeDialog" class="dialog__close" aria-label="Закрыть">×</button></div><h2 id="dialogTitle"></h2><p id="dialogText"></p><button type="button" id="dialogOk" class="dialog__button">Понятно</button></dialog>
+</body>
+</html>

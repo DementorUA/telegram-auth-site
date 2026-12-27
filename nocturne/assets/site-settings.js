@@ -1,0 +1,1 @@
+window.NOCTURNE_SETTINGS = {};
